@@ -1,0 +1,48 @@
+Create a full-stack interactive Python learning platform with the following specifications:
+
+TECH STACK:
+- Backend: FastAPI + SQLAlchemy ORM + SQLite + Pydantic
+- Frontend: React + Vite
+- Database: SQLite with auto-seeding
+
+BACKEND REQUIREMENTS:
+1. Implement REST API with FastAPI for the following endpoints:
+   - GET /lessons - list all lessons
+   - GET /lessons/{id} - get specific lesson with exercises
+   - POST /progress - track user completion
+   - GET /progress/{user_id} - get user progress
+
+2. Data models using SQLAlchemy:
+   - Lesson: id, title, description, function_name, theory, complexity, implementation_steps
+   - Exercise: id, lesson_id, exercise_type, question, options, correct_answer, code_template
+   - UserProgress: user_id, lesson_id, completed, score
+
+3. Auto-seed initial data for 5 Python functions:
+   - len(), sum(), max(), min(), range()
+   - Each lesson should include all 5 exercise types
+
+FRONTEND REQUIREMENTS:
+1. Three-section learning flow component:
+   - Theory tab: Display function purpose, use cases, complexity
+   - Breakdown tab: Show step-by-step internal implementation
+   - Exercises tab: Practice with 5 exercise types
+
+2. Exercise types component with:
+   - Fill in the blank: Complete missing code parts
+   - Match output: Predict function output
+   - Multiple choice: Select correct answers
+   - Order the steps: Arrange implementation steps
+   - Code completion: Write small code snippets
+
+3. Progress tracking:
+   - Visual progress indicators
+   - Completion status per lesson
+   - Score tracking per exercise type
+
+IMPLEMENTATION PRIORITIES:
+1. First, set up FastAPI backend with SQLAlchemy models and seed data
+2. Create React frontend with routing between theory/breakdown/exercises
+3. Implement exercise type components one by one, starting with multiple choice
+4. Add progress tracking endpoints and frontend integration
+
+Please structure the code with clear separation between backend and frontend, and ensure the exercise types are modular and reusable.
