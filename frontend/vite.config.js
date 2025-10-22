@@ -8,6 +8,16 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5000,
     allowedHosts: true,
+    proxy: {
+      '/lessons': {
+        target: 'http://localhost:8000',
+        changeOrigin: true
+      },
+      '/progress': {
+        target: 'http://localhost:8000',
+        changeOrigin: true
+      }
+    },
     hmr: {
       clientPort: 443,
       protocol: 'wss'

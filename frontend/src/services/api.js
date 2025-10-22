@@ -1,9 +1,7 @@
 import axios from 'axios';
 
-// Use the same domain as the frontend but on port 8000
-const API_BASE_URL = window.location.hostname === 'localhost' 
-  ? 'http://localhost:8000'
-  : `https://${window.location.hostname.replace('-5000.', '-8000.')}`;
+// Use empty string to use relative URLs with the proxy
+const API_BASE_URL = '';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
