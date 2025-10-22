@@ -25,12 +25,17 @@ An interactive full-stack web application designed to teach Python built-in func
 
 ## Current State
 
-### Lessons Implemented
+### Lessons Implemented (10 Functions)
 1. **len()** - Understanding sequence length
 2. **sum()** - Adding numeric sequences
 3. **max()** - Finding largest elements
 4. **min()** - Finding smallest elements
 5. **range()** - Generating number sequences
+6. **abs()** - Getting absolute values
+7. **all()** - Testing if all elements are true
+8. **any()** - Testing if any element is true
+9. **sorted()** - Sorting sequences
+10. **zip()** - Combining multiple iterables
 
 Each lesson includes:
 - Theory explanation
