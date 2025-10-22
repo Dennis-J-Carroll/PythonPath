@@ -3,8 +3,10 @@ from sqlalchemy.orm import Session
 from backend.models import Lesson, Exercise
 
 def seed_database(db: Session):
-    if db.query(Lesson).count() > 0:
-        return
+    # Clear existing data and re-seed
+    db.query(Exercise).delete()
+    db.query(Lesson).delete()
+    db.commit()
     
     lessons_data = [
         {
@@ -307,6 +309,310 @@ def seed_database(db: Session):
                     "options": None,
                     "correct_answer": "range(0, 11, 2)",
                     "code_template": "even_numbers = ___"
+                }
+            ]
+        },
+        {
+            "title": "Understanding abs()",
+            "description": "Get the absolute value of numbers with abs()",
+            "function_name": "abs()",
+            "theory": "The abs() function returns the absolute value of a number. For real numbers, it returns the non-negative value. For complex numbers, it returns the magnitude. Works with integers, floats, and complex numbers.",
+            "complexity": "O(1) - Constant time",
+            "implementation_steps": json.dumps([
+                "Check if the number is negative",
+                "If negative, return the negation (positive value)",
+                "If positive or zero, return the number unchanged",
+                "For complex numbers, calculate sqrt(real² + imaginary²)"
+            ]),
+            "exercises": [
+                {
+                    "exercise_type": "multiple_choice",
+                    "question": "What does abs(-42) return?",
+                    "options": json.dumps(["-42", "0", "42", "Error"]),
+                    "correct_answer": "42",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "fill_in_blank",
+                    "question": "Complete: distance = ___(-15)",
+                    "options": None,
+                    "correct_answer": "abs",
+                    "code_template": "distance = ___(-15)"
+                },
+                {
+                    "exercise_type": "match_output",
+                    "question": "What is the output of: print(abs(3.14))",
+                    "options": json.dumps(["-3.14", "3", "3.14", "4"]),
+                    "correct_answer": "3.14",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "order_steps",
+                    "question": "Order the steps of how abs() works:",
+                    "options": json.dumps([
+                        "Return the result",
+                        "Check if the number is negative",
+                        "Negate if negative, keep if positive",
+                        "Receive the input number"
+                    ]),
+                    "correct_answer": json.dumps([
+                        "Receive the input number",
+                        "Check if the number is negative",
+                        "Negate if negative, keep if positive",
+                        "Return the result"
+                    ]),
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "code_completion",
+                    "question": "Calculate the absolute difference between -10 and 5:",
+                    "options": None,
+                    "correct_answer": "abs(-10 - 5)",
+                    "code_template": "difference = ___"
+                }
+            ]
+        },
+        {
+            "title": "Understanding all()",
+            "description": "Check if all elements in an iterable are true with all()",
+            "function_name": "all()",
+            "theory": "The all() function returns True if all elements in an iterable are true (or if the iterable is empty). It's equivalent to a series of AND operations. Short-circuits on the first False value for efficiency.",
+            "complexity": "O(n) - Linear time, but can short-circuit early",
+            "implementation_steps": json.dumps([
+                "Start with result = True",
+                "Iterate through each element",
+                "If any element is False, return False immediately",
+                "If all elements checked and none were False, return True",
+                "Return True for empty iterables"
+            ]),
+            "exercises": [
+                {
+                    "exercise_type": "multiple_choice",
+                    "question": "What does all([True, True, False]) return?",
+                    "options": json.dumps(["True", "False", "None", "Error"]),
+                    "correct_answer": "False",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "fill_in_blank",
+                    "question": "Complete: result = ___([1, 2, 3, 4])",
+                    "options": None,
+                    "correct_answer": "all",
+                    "code_template": "result = ___([1, 2, 3, 4])"
+                },
+                {
+                    "exercise_type": "match_output",
+                    "question": "What is the output of: print(all([]))",
+                    "options": json.dumps(["True", "False", "None", "Error"]),
+                    "correct_answer": "True",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "order_steps",
+                    "question": "Order the steps of how all() works:",
+                    "options": json.dumps([
+                        "Return True if no False found",
+                        "Check each element's truth value",
+                        "Start with empty iterable check",
+                        "Return False if any element is False"
+                    ]),
+                    "correct_answer": json.dumps([
+                        "Start with empty iterable check",
+                        "Check each element's truth value",
+                        "Return False if any element is False",
+                        "Return True if no False found"
+                    ]),
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "code_completion",
+                    "question": "Check if all numbers in a list are positive:",
+                    "options": None,
+                    "correct_answer": "all(x > 0 for x in numbers)",
+                    "code_template": "numbers = [1, 2, 3, 4, 5]\nare_positive = ___"
+                }
+            ]
+        },
+        {
+            "title": "Understanding any()",
+            "description": "Check if any element in an iterable is true with any()",
+            "function_name": "any()",
+            "theory": "The any() function returns True if any element in an iterable is true. Returns False if all elements are false or if the iterable is empty. It's equivalent to a series of OR operations. Short-circuits on the first True value.",
+            "complexity": "O(n) - Linear time, but can short-circuit early",
+            "implementation_steps": json.dumps([
+                "Start with result = False",
+                "Iterate through each element",
+                "If any element is True, return True immediately",
+                "If all elements checked and none were True, return False",
+                "Return False for empty iterables"
+            ]),
+            "exercises": [
+                {
+                    "exercise_type": "multiple_choice",
+                    "question": "What does any([False, True, False]) return?",
+                    "options": json.dumps(["True", "False", "None", "Error"]),
+                    "correct_answer": "True",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "fill_in_blank",
+                    "question": "Complete: has_zeros = ___([0, 1, 2])",
+                    "options": None,
+                    "correct_answer": "any",
+                    "code_template": "has_zeros = ___([0, 1, 2])"
+                },
+                {
+                    "exercise_type": "match_output",
+                    "question": "What is the output of: print(any([]))",
+                    "options": json.dumps(["True", "False", "None", "Error"]),
+                    "correct_answer": "False",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "order_steps",
+                    "question": "Order the steps of how any() works:",
+                    "options": json.dumps([
+                        "Return False if no True found",
+                        "Check each element's truth value",
+                        "Start with empty iterable check",
+                        "Return True if any element is True"
+                    ]),
+                    "correct_answer": json.dumps([
+                        "Start with empty iterable check",
+                        "Check each element's truth value",
+                        "Return True if any element is True",
+                        "Return False if no True found"
+                    ]),
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "code_completion",
+                    "question": "Check if any number in a list is negative:",
+                    "options": None,
+                    "correct_answer": "any(x < 0 for x in numbers)",
+                    "code_template": "numbers = [1, -2, 3, 4]\nhas_negative = ___"
+                }
+            ]
+        },
+        {
+            "title": "Understanding sorted()",
+            "description": "Sort any iterable with sorted()",
+            "function_name": "sorted()",
+            "theory": "The sorted() function returns a new sorted list from any iterable. Unlike list.sort(), it doesn't modify the original and works with any iterable. Accepts key and reverse parameters for custom sorting.",
+            "complexity": "O(n log n) - Timsort algorithm",
+            "implementation_steps": json.dumps([
+                "Convert iterable to a list (if not already)",
+                "Apply Timsort algorithm (hybrid of merge and insertion sort)",
+                "Use key function for comparison (if provided)",
+                "Apply reverse order if reverse=True",
+                "Return new sorted list"
+            ]),
+            "exercises": [
+                {
+                    "exercise_type": "multiple_choice",
+                    "question": "What does sorted([3, 1, 4, 1, 5]) return?",
+                    "options": json.dumps(["[3, 1, 4, 1, 5]", "[1, 1, 3, 4, 5]", "[5, 4, 3, 1, 1]", "[1, 3, 4, 5]"]),
+                    "correct_answer": "[1, 1, 3, 4, 5]",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "fill_in_blank",
+                    "question": "Complete: ordered = ___([5, 2, 8, 1])",
+                    "options": None,
+                    "correct_answer": "sorted",
+                    "code_template": "ordered = ___([5, 2, 8, 1])"
+                },
+                {
+                    "exercise_type": "match_output",
+                    "question": "What is the output of: print(sorted('python'))",
+                    "options": json.dumps(["'python'", "['p','y','t','h','o','n']", "['h','n','o','p','t','y']", "Error"]),
+                    "correct_answer": "['h','n','o','p','t','y']",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "order_steps",
+                    "question": "Order the steps of how sorted() works:",
+                    "options": json.dumps([
+                        "Return new sorted list",
+                        "Apply sorting algorithm",
+                        "Convert iterable to list",
+                        "Use key function if provided"
+                    ]),
+                    "correct_answer": json.dumps([
+                        "Convert iterable to list",
+                        "Use key function if provided",
+                        "Apply sorting algorithm",
+                        "Return new sorted list"
+                    ]),
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "code_completion",
+                    "question": "Sort a list of strings by their length:",
+                    "options": None,
+                    "correct_answer": "sorted(words, key=len)",
+                    "code_template": "words = ['apple', 'pie', 'banana', 'a']\nby_length = ___"
+                }
+            ]
+        },
+        {
+            "title": "Understanding zip()",
+            "description": "Combine multiple iterables with zip()",
+            "function_name": "zip()",
+            "theory": "The zip() function creates an iterator that aggregates elements from multiple iterables. It stops when the shortest iterable is exhausted. Returns tuples containing one element from each iterable at the same position.",
+            "complexity": "O(n) - Linear time, where n is the length of shortest iterable",
+            "implementation_steps": json.dumps([
+                "Accept multiple iterables as arguments",
+                "Create iterators for each iterable",
+                "Loop until any iterator is exhausted",
+                "At each step, get one element from each iterator",
+                "Yield a tuple containing all elements"
+            ]),
+            "exercises": [
+                {
+                    "exercise_type": "multiple_choice",
+                    "question": "What does list(zip([1, 2], ['a', 'b'])) return?",
+                    "options": json.dumps(["[(1, 'a'), (2, 'b')]", "[1, 2, 'a', 'b']", "[(1, 2), ('a', 'b')]", "Error"]),
+                    "correct_answer": "[(1, 'a'), (2, 'b')]",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "fill_in_blank",
+                    "question": "Complete: pairs = list(___(names, ages))",
+                    "options": None,
+                    "correct_answer": "zip",
+                    "code_template": "names = ['Alice', 'Bob']\nages = [25, 30]\npairs = list(___(names, ages))"
+                },
+                {
+                    "exercise_type": "match_output",
+                    "question": "What is the output of: print(list(zip('abc', [1, 2, 3, 4])))",
+                    "options": json.dumps(["[('a', 1), ('b', 2), ('c', 3)]", "[('a', 1), ('b', 2), ('c', 3), (None, 4)]", "Error", "[('a', 1), ('b', 2), ('c', 3), ('d', 4)]"]),
+                    "correct_answer": "[('a', 1), ('b', 2), ('c', 3)]",
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "order_steps",
+                    "question": "Order the steps of how zip() works:",
+                    "options": json.dumps([
+                        "Yield tuple of elements",
+                        "Get next element from each iterator",
+                        "Create iterators for inputs",
+                        "Check if any iterator is exhausted"
+                    ]),
+                    "correct_answer": json.dumps([
+                        "Create iterators for inputs",
+                        "Check if any iterator is exhausted",
+                        "Get next element from each iterator",
+                        "Yield tuple of elements"
+                    ]),
+                    "code_template": None
+                },
+                {
+                    "exercise_type": "code_completion",
+                    "question": "Combine two lists into a dictionary:",
+                    "options": None,
+                    "correct_answer": "dict(zip(keys, values))",
+                    "code_template": "keys = ['a', 'b', 'c']\nvalues = [1, 2, 3]\nresult = ___"
                 }
             ]
         }
